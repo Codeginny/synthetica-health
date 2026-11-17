@@ -92,8 +92,15 @@ export default function LandingPage() {
             Entendé dónde tu clínica pierde tiempo y dinero por el ausentismo
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-body text-content-muted">
-            Las clínicas medianas pierden hasta un 35% de sus ingresos mensuales por turnos a los que nadie asiste y agendas mal
-            distribuidas. Synthetica Health convierte los turnos de la clínica en un tablero claro, en tiempo real, para decidir con datos.
+            En muchas instituciones de Argentina, entre el 15 y el 30% de los turnos de consultorio quedan vacíos porque el paciente
+            no va ni avisa, y cada hueco es facturación perdida. Synthetica Health convierte los turnos de la clínica en un tablero claro,
+            en tiempo real, para decidir con datos.
+          </p>
+          <p className="mt-2 text-caption text-content-subtle">
+            Fuente:{' '}
+            <a href="https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-content focus-visible:shadow-focus focus-visible:outline-none">
+              CAIS, 45 JAIIO (UBA)
+            </a>
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link href="/login" className="rounded-control bg-accent px-5 py-3 text-body font-semibold text-accent-fg shadow-card hover:bg-brand-800 focus-visible:shadow-focus focus-visible:outline-none dark:hover:bg-brand-300">
