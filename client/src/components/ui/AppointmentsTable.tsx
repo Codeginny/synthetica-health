@@ -10,18 +10,39 @@ export interface AppointmentsTableProps {
   loading?: boolean;
   /** Máximo de filas visibles. */
   limit?: number;
+  /** Total de turnos del período (puede ser mayor que `rows`, que llega recortado). */
+  total?: number | undefined;
 }
 
 const COLUMNS = ['Fecha', 'Hora', 'Paciente', 'Profesional', 'Especialidad', 'Estado'] as const;
 
-export function AppointmentsTable({ rows, loading = false, limit = 15 }: AppointmentsTableProps) {
+export function AppointmentsTable({ rows, loading = false, limit = 15, total = rows.length }: AppointmentsTableProps) {
   const visible = rows.slice(0, limit);
+  const summary =
+    visible.length < total ? `Los ${visible.length} más recientes de ${total} turnos del período` : `${total} resultados`;
   return (
-    <Card title="Turnos" description={loading ? 'Cargando…' : `${rows.length} resultados`}>
+    <Card title="Turnos" description={loading ? 'Cargando…' : summary}>
       {!loading && rows.length === 0 ? (
         <EmptyState message="No hay turnos que coincidan con los filtros" />
       ) : (
-        <div className="-mx-section overflow-x-auto" tabIndex={0} role="region" aria-label="Tabla de turnos desplazable">
+        <>
+        <ul className="divide-y divide-line sm:hidden" aria-label="Turnos">
+          {loading
+            ? Array.from({ length: 3 }, (_, i) => <li key={i} className="py-3"><Skeleton className="h-12 w-full" /></li>)
+            : visible.map((r) => (
+                <li key={r.id} className="flex items-start justify-between gap-3 py-3">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-content">{r.paciente}</p>
+                    <p className="text-caption text-content-muted">
+                      {formatShortDate(r.fecha)} · <span className="font-mono">{r.hora}</span> · {r.profesional}
+                    </p>
+                    <p className="text-caption text-content-subtle">{r.especialidad}</p>
+                  </div>
+                  <StatusBadge status={r.estado} />
+                </li>
+              ))}
+        </ul>
+        <div className="-mx-section hidden overflow-x-auto sm:block" tabIndex={0} role="region" aria-label="Tabla de turnos desplazable">
           <table className="w-full min-w-[640px] text-left text-body">
             <caption className="sr-only">Turnos filtrados, ordenados del más reciente al más antiguo</caption>
             <thead className="border-b border-line text-caption uppercase tracking-wide text-content-muted">
@@ -51,6 +72,7 @@ export function AppointmentsTable({ rows, loading = false, limit = 15 }: Appoint
             </tbody>
           </table>
         </div>
+        </>
       )}
     </Card>
   );
