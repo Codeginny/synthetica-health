@@ -9,7 +9,7 @@ import type { AssistantAnswer, DashboardFilters } from '@/types/analytics';
 
 const SUGGESTIONS = [
   '¿Cuál es la especialidad con más cancelaciones este mes?',
-  'Muéstrame las métricas de ausentismo de la semana pasada',
+  'Mostrame las métricas de ausentismo de la semana pasada',
   '¿Qué profesional tiene más turnos pendientes?',
 ];
 
@@ -68,9 +68,9 @@ export function AssistantPanel({ filters, defaultOpen = false }: AssistantPanelP
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className={cn('fixed bottom-6 right-6 z-40 h-12 rounded-full px-5 shadow-card', open && 'hidden')}
+        className={cn('fixed bottom-4 right-4 z-40 h-14 w-14 rounded-full px-0 shadow-card sm:bottom-6 sm:right-6 sm:h-12 sm:w-auto sm:px-5', open && 'hidden')}
       >
-        <Sparkles aria-hidden="true" className="h-5 w-5" /> Asistente analítico
+        <Sparkles aria-hidden="true" className="h-5 w-5" /> <span className="sr-only sm:not-sr-only">Asistente analítico</span>
       </Button>
 
       {open && (
@@ -100,7 +100,7 @@ export function AssistantPanel({ filters, defaultOpen = false }: AssistantPanelP
             {history.length === 0 && (
               <div className="space-y-2">
                 <p className="text-caption text-content-muted">
-                  Pregunta en lenguaje natural. Se usan los filtros activos como contexto.
+                  Preguntá en lenguaje natural. Uso los filtros activos como contexto.
                 </p>
                 <ul className="space-y-2">
                   {SUGGESTIONS.map((s) => (

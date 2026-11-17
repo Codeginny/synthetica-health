@@ -13,10 +13,10 @@ export function DataSourceBanner({ onImport, onReset }: { onImport: () => void; 
     >
       {dataset ? (
         <>
-          <span className="flex items-center gap-2">
-            <FileSpreadsheet aria-hidden="true" className="h-4 w-4" />
-            Estás viendo <strong>{dataset.fileName}</strong> · {dataset.rows.length.toLocaleString('es-AR')} turnos (sólo en este navegador)
-          </span>
+          <p className="flex items-start gap-2">
+            <FileSpreadsheet aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>Estás viendo <strong>{dataset.fileName}</strong> · {dataset.rows.length.toLocaleString('es-AR')} turnos (sólo en este navegador)</span>
+          </p>
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" onClick={onImport}><Upload aria-hidden="true" className="h-4 w-4" /> Otro archivo</Button>
             <Button variant="ghost" size="sm" onClick={onReset}><RotateCcw aria-hidden="true" className="h-4 w-4" /> Datos de ejemplo</Button>
@@ -24,10 +24,10 @@ export function DataSourceBanner({ onImport, onReset }: { onImport: () => void; 
         </>
       ) : (
         <>
-          <span className="flex items-center gap-2">
-            <Database aria-hidden="true" className="h-4 w-4" />
-            Estás viendo <strong>datos de ejemplo</strong>. Probá la plataforma con los turnos de tu clínica.
-          </span>
+          <p className="flex items-start gap-2">
+            <Database aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>Estás viendo <strong>datos de ejemplo</strong>. Probá la plataforma con los turnos de tu clínica.</span>
+          </p>
           <Button size="sm" onClick={onImport}><Upload aria-hidden="true" className="h-4 w-4" /> Importar Excel/CSV</Button>
         </>
       )}
