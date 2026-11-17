@@ -30,9 +30,9 @@ export function BusinessInsights({ data, loading = false }: BusinessInsightsProp
             const Icon = ICONS[i.kind];
             return (
               <li key={i.kind} data-testid={`insight-${i.kind}`} className="flex flex-col gap-2 rounded-card border border-line bg-surface-muted p-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="flex items-center gap-2 text-body font-semibold text-content">
-                    <Icon aria-hidden="true" className="h-4 w-4 text-accent" /> {i.title}
+                <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+                  <h3 className="flex min-w-[12rem] flex-1 items-start gap-2 text-body font-semibold text-content">
+                    <Icon aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-accent" /> {i.title}
                   </h3>
                   <span className="whitespace-nowrap rounded-control bg-accent/10 px-2 py-0.5 text-caption font-semibold text-accent">{i.metric}</span>
                 </div>

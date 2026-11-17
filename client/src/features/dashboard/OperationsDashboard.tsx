@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CalendarCheck, CalendarClock, CircleDollarSign, LogOut, UserX } from 'lucide-react';
+import { CalendarClock, CircleDollarSign, LogOut, TrendingDown, UserX } from 'lucide-react';
 import {
   AbsenteeismHoursChart,
   AppointmentsTable,
@@ -16,7 +16,7 @@ import {
 } from '@/components/ui';
 import { AssistantPanel } from '@/features/assistant/AssistantPanel';
 import { useDashboardFilters } from '@/hooks/useDashboardFilters';
-import { formatCurrency } from '@/lib/dates';
+import { formatCurrency, formatPercent } from '@/lib/dates';
 import { Button } from '@/components/ui';
 import { logout } from '@/features/auth/api';
 import { ImportDialog } from '@/features/import/ImportDialog';
@@ -54,7 +54,7 @@ export default function OperationsDashboard() {
 
   return (
     <div className="min-h-screen bg-surface-muted font-sans text-content">
-      <main className="mx-auto max-w-7xl space-y-section px-gutter py-8" aria-busy={isFetching}>
+      <main className="mx-auto max-w-7xl space-y-section px-gutter pb-24 pt-8" aria-busy={isFetching}>
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-caption font-semibold uppercase tracking-widest text-accent">Synthetica Health</p>
@@ -80,39 +80,46 @@ export default function OperationsDashboard() {
           <ErrorState message={`No se pudieron cargar las métricas: ${error.message}`} onRetry={() => void refetch()} />
         ) : (
           <>
-            <section aria-label="Indicadores clave" className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
-              <MetricCard label="Turnos" value={kpis?.total ?? 0} icon={<CalendarClock className="h-5 w-5" />} loading={loading} />
+            <section aria-label="Indicadores clave" className="grid grid-cols-2 gap-3 sm:gap-gutter lg:grid-cols-4">
               <MetricCard
-                label="Completados"
-                value={kpis?.completados ?? 0}
-                hint={`${kpis?.pendientes ?? 0} pendientes`}
-                icon={<CalendarCheck className="h-5 w-5" />}
+                label="Turnos"
+                value={kpis?.total ?? 0}
+                hint={`${kpis?.completados ?? 0} completados · ${kpis?.pendientes ?? 0} pendientes`}
+                icon={<CalendarClock className="h-5 w-5" />}
                 loading={loading}
               />
               <MetricCard
                 label="Ausentismo"
-                value={`${kpis?.tasaAusentismo ?? 0}%`}
-                hint={`${kpis?.cancelados ?? 0} cancelados`}
+                value={formatPercent(kpis?.tasaAusentismo ?? 0)}
+                hint={`${kpis?.cancelados ?? 0} turnos cancelados`}
                 tone="danger"
                 icon={<UserX className="h-5 w-5" />}
                 loading={loading}
               />
               <MetricCard
+                label="Facturación perdida"
+                value={formatCurrency(kpis?.facturacionPerdida ?? 0, true)}
+                hint="lo que no se cobró por faltas"
+                tone="danger"
+                icon={<TrendingDown className="h-5 w-5" />}
+                loading={loading}
+              />
+              <MetricCard
                 label="Ingresos estimados"
                 value={formatCurrency(kpis?.ingresos ?? 0, true)}
-                hint={`${formatCurrency(kpis?.facturacionPerdida ?? 0, true)} perdidos por faltas`}
+                hint="turnos completados y confirmados"
                 tone="neutral"
                 icon={<CircleDollarSign className="h-5 w-5" />}
                 loading={loading}
               />
             </section>
 
+            <BusinessInsights data={data} loading={loading} />
+
             <div className="grid gap-gutter lg:grid-cols-2">
               <TrendChart data={data?.serie ?? []} loading={loading} />
               <SpecialtyChart data={data?.porEspecialidad ?? []} loading={loading} />
             </div>
-
-            <BusinessInsights data={data} loading={loading} />
 
             <div className="grid gap-gutter lg:grid-cols-2">
               <AbsenteeismHoursChart
@@ -124,7 +131,7 @@ export default function OperationsDashboard() {
               <LostRevenueChart data={data?.porEspecialidad ?? []} loading={loading} />
             </div>
 
-            <AppointmentsTable rows={data?.turnos ?? []} loading={loading} />
+            <AppointmentsTable rows={data?.turnos ?? []} total={kpis?.total} loading={loading} />
           </>
         )}
       </main>

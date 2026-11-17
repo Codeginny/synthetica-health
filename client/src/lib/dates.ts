@@ -13,6 +13,10 @@ export const isValidRange = (from: IsoDate, to: IsoDate): boolean => Boolean(fro
 export const formatShortDate = (iso: IsoDate): string =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('es-AR', { day: '2-digit', month: 'short' });
 
+/** 12.3 → "12,3%", con el mismo formato regional que los montos. */
+export const formatPercent = (n: number): string =>
+  `${n.toLocaleString('es-AR', { maximumFractionDigits: 1 })}%`;
+
 export const formatCurrency = (n: number, compact = false): string =>
   n.toLocaleString('es-AR', {
     style: 'currency',

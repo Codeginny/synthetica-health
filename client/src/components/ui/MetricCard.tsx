@@ -23,10 +23,10 @@ export function MetricCard({ label, value, hint, icon, tone = 'brand', loading =
   return (
     <article
       aria-busy={loading}
-      className="flex min-w-0 items-center gap-4 rounded-card border border-line bg-surface-raised p-gutter shadow-card"
+      className="flex min-w-0 items-center gap-4 rounded-card border border-line bg-surface-raised p-4 shadow-card sm:p-gutter"
     >
       {icon && (
-        <div aria-hidden="true" className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-control', toneStyles[tone])}>
+        <div aria-hidden="true" className={cn('hidden h-11 w-11 sm:flex shrink-0 items-center justify-center rounded-control', toneStyles[tone])}>
           {icon}
         </div>
       )}

@@ -42,7 +42,10 @@ test('login → filtro por rango de fechas → KPIs, gráficos y tabla se actual
   expect(expected.kpis.total).toBeLessThan(initial.kpis.total);
   await expect(totalMetric).toHaveText(String(expected.kpis.total));
   await expect(page).toHaveURL(new RegExp(`from=${from}`));
-  await expect(page.getByText(`${expected.turnos.length} resultados`)).toBeVisible();
+  const shown = Math.min(15, expected.turnos.length);
+  await expect(
+    page.getByText(shown < expected.kpis.total ? `Los ${shown} más recientes de ${expected.kpis.total} turnos del período` : `${expected.kpis.total} resultados`),
+  ).toBeVisible();
   await expect(page.getByRole('table', { name: /^Turnos filtrados/ }).getByRole('row')).toHaveCount(1 + Math.min(15, expected.turnos.length));
 
   // El filtro sobrevive a un reload y se resuelve en el servidor (estado en la URL).
@@ -110,7 +113,7 @@ test('importar la plantilla CSV muestra el dashboard con esos datos', async ({ p
   await expect(page.getByRole('status').filter({ hasText: 'plantilla-turnos.csv' })).toBeVisible();
   await expect(page).toHaveURL(/from=2026-11-03&to=2026-11-05/);
   await expect(page.getByTestId('metric-Turnos')).toHaveText('6');
-  await expect(page.getByTestId('metric-Ausentismo')).toHaveText('33.3%');
+  await expect(page.getByTestId('metric-Ausentismo')).toHaveText('33,3%');
 
   await page.getByRole('button', { name: 'Datos de ejemplo' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'datos de ejemplo' })).toBeVisible();
