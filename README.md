@@ -6,7 +6,7 @@
 
 | Problema | Solución | Impacto objetivo |
 |---|---|---|
-| Las clínicas medianas pierden hasta un **35%** de sus ingresos por ausentismo y mala asignación de turnos | Dashboard en tiempo real, renderizado en servidor, con filtros avanzados, design system propio y asistente analítico en lenguaje natural | **−30%** tiempo administrativo · **+22%** recuperación de pacientes |
+| Entre el **15 y el 30%** de los turnos de consultorio quedan vacíos porque el paciente no va ni avisa ([CAIS, 45 JAIIO · UBA](https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf)), y cada hueco es facturación perdida | Dashboard en tiempo real, renderizado en servidor, con filtros avanzados, design system propio y asistente analítico en lenguaje natural | **−30%** tiempo administrativo · **+22%** recuperación de pacientes |
 
 ### 👉 [Ver la demo online](https://client-five-weld-55.vercel.app) · usuario `demo@synthetica.health` / `demo1234`
 
@@ -169,6 +169,18 @@ Los encabezados pueden ir con o sin acentos (`Médico` también vale como `profe
 ![Zustand](docs/screenshots/17-codigo-zustand.png)
 
 ---
+
+## Caso UX/UI: auditoría y rediseño
+
+Revisión pantalla por pantalla con capturas en zoom (etiquetas celestes = lo que funciona, ámbar = lo que había que mejorar) y el rediseño ya implementado. Investigación, encuesta y síntesis en [`ux-caso/`](ux-caso) (las respuestas de la encuesta son **simuladas** hasta tener las reales).
+
+| Antes | Después |
+|---|---|
+| ![Indicadores antes](ux-caso/capturas/anotadas/z03-numeros-antes.png) | ![Indicadores después](ux-caso/capturas/anotadas/z12-numeros-despues.png) |
+| ![Gráficos antes](ux-caso/capturas/anotadas/z04-especialidad-antes.png) | ![Gráficos después](ux-caso/capturas/anotadas/z14-especialidad-despues.png) |
+| ![Mobile antes](ux-caso/capturas/anotadas/z10-mobile-antes.png) | ![Mobile después](ux-caso/capturas/anotadas/z15-mobile-despues.png) |
+
+Qué cambió: facturación perdida como indicador propio, recomendaciones debajo de los indicadores, «Cancelados» siempre en rosa, cancelaciones por especialidad como tasa con promedio, formato es-AR en porcentajes, voseo en el asistente y, en mobile, filtros plegados, indicadores 2 × 2, turnos como tarjetas y asistente reducido a ícono. Capturas: `node scripts/ux-anotar.mjs` (versión nueva en `BASE_URL`, anterior en `ANTES_URL`).
 
 ## Arquitectura
 

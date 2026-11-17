@@ -1,0 +1,29 @@
+rol,profesionales,como_mide,frecuencia_revision,ausentismo_estimado,sabe_perdida,acciones,horas_reportes,ver_primero,dispositivo,confianza_sin_calculo,confianza_con_calculo,comentario,acepta_test
+Dirección,11 a 30,Reporte del sistema de turnos,Una vez por semana,Menos de 10 %,No,Recordatorio automático;Recordatorio manual por WhatsApp,0,Cuánto dinero pierdo,Celular,2,4,"Sé que faltan, pero no sé cuánto dinero es",Sí
+Dirección,11 a 30,A ojo,Nunca,20 a 30 %,No,Recordatorio manual por WhatsApp;Sobreturnos,0,Qué franja falla más,Celular,2,4,"Lo miro entre paciente y paciente, desde el celular",No
+Dirección,1 a 3,Reporte del sistema de turnos,Una vez por mes,No sé,Sí,Recordatorio automático;Sobreturnos,1 a 2,Cuánto dinero pierdo,Los dos,2,4,"Quiero que me digan qué hacer, no otro gráfico",Sí
+Dirección,1 a 3,A ojo,Una vez por mes,No sé,No,Recordatorio manual por WhatsApp;Seña previa,3 a 5,Qué hacer para mejorar,Los dos,2,3,"Quiero que me digan qué hacer, no otro gráfico",Sí
+Dirección,4 a 10,Planilla de Excel,Una vez por semana,10 a 20 %,No,Nada;Seña previa,Más de 5,Cuánto dinero pierdo,Los dos,1,4,"Sé que faltan, pero no sé cuánto dinero es",Sí
+Dirección,1 a 3,No lo mide,Nunca,Más de 30 %,Sí,Nada;Recordatorio automático,0,Cuánto dinero pierdo,Los dos,2,2,"Lo miro entre paciente y paciente, desde el celular",Sí
+Dirección,1 a 3,Reporte del sistema de turnos,Todos los días,10 a 20 %,Sí,Recordatorio automático;Recordatorio manual por WhatsApp,1 a 2,Qué hacer para mejorar,Celular,2,5,"Si no entiendo de dónde sale el número, no lo uso",No
+Administración,4 a 10,A ojo,Nunca,20 a 30 %,No,Nada;Recordatorio manual por WhatsApp,Más de 5,Rendimiento por profesional,Computadora,2,3,Cada profesional me pide sus números por separado,No
+Administración,1 a 3,A ojo,Nunca,10 a 20 %,No,Recordatorio manual por WhatsApp;Sobreturnos,0,Qué hacer para mejorar,Computadora,3,3,Cada profesional me pide sus números por separado,No
+Administración,4 a 10,Reporte del sistema de turnos,Una vez por mes,10 a 20 %,Sí,Nada;Sobreturnos,1 a 2,Rendimiento por profesional,Celular,3,4,Armo el Excel de fin de mes a mano y me lleva la tarde,Sí
+Administración,1 a 3,Planilla de Excel,Todos los días,20 a 30 %,Sí,Recordatorio automático;Recordatorio manual por WhatsApp,Más de 5,Cuánto dinero pierdo,Celular,3,4,Armo el Excel de fin de mes a mano y me lleva la tarde,No
+Administración,4 a 10,A ojo,Una vez por mes,10 a 20 %,No,Nada;Recordatorio manual por WhatsApp,1 a 2,Qué franja falla más,Los dos,2,4,Cruzo la agenda con la facturación para ver qué no se cobró,Sí
+Administración,4 a 10,A ojo,Una vez por semana,No sé,Sí,Recordatorio manual por WhatsApp;Seña previa,Más de 5,Cuánto dinero pierdo,Computadora,1,2,Armo el Excel de fin de mes a mano y me lleva la tarde,Sí
+Administración,11 a 30,Planilla de Excel,Nunca,No sé,No,Recordatorio manual por WhatsApp,Más de 5,Cuánto dinero pierdo,Computadora,2,4,Cruzo la agenda con la facturación para ver qué no se cobró,No
+Administración,4 a 10,Planilla de Excel,Una vez por mes,Menos de 10 %,Sí,Nada;Sobreturnos,0,Rendimiento por profesional,Los dos,2,5,Cruzo la agenda con la facturación para ver qué no se cobró,Sí
+Recepción,4 a 10,Planilla de Excel,Una vez por mes,20 a 30 %,No,Recordatorio manual por WhatsApp,3 a 5,Qué franja falla más,Computadora,2,4,No sé qué turnos ofrecer cuando alguien cancela,Sí
+Recepción,11 a 30,Planilla de Excel,Una vez por mes,10 a 20 %,No,Recordatorio automático;Sobreturnos,1 a 2,Rendimiento por profesional,Computadora,2,5,Los lunes temprano es cuando más faltan,No
+Recepción,1 a 3,A ojo,Una vez por semana,Más de 30 %,No,Recordatorio manual por WhatsApp,0,Qué franja falla más,Computadora,3,4,Los lunes temprano es cuando más faltan,Sí
+Recepción,11 a 30,No lo mide,Una vez por mes,No sé,No,Recordatorio automático;Recordatorio manual por WhatsApp,0,Qué hacer para mejorar,Computadora,3,3,Los lunes temprano es cuando más faltan,No
+Recepción,4 a 10,A ojo,Nunca,No sé,No,Recordatorio manual por WhatsApp,0,Qué franja falla más,Los dos,3,4,No sé qué turnos ofrecer cuando alguien cancela,No
+Recepción,4 a 10,No lo mide,Todos los días,Más de 30 %,No,Recordatorio automático;Sobreturnos,Más de 5,Qué franja falla más,Computadora,4,5,Confirmo uno por uno por WhatsApp el día anterior,No
+Recepción,4 a 10,Planilla de Excel,Una vez por mes,10 a 20 %,No,Nada;Recordatorio manual por WhatsApp,0,Qué franja falla más,Computadora,3,3,No sé qué turnos ofrecer cuando alguien cancela,Sí
+Recepción,4 a 10,Planilla de Excel,Una vez por semana,10 a 20 %,No,Nada;Sobreturnos,0,Rendimiento por profesional,Los dos,1,5,Confirmo uno por uno por WhatsApp el día anterior,No
+Profesional,11 a 30,No lo mide,Una vez por mes,No sé,Sí,Recordatorio automático;Recordatorio manual por WhatsApp,1 a 2,Qué hacer para mejorar,Celular,4,5,Una seña para los turnos de primera hora ayudaría,No
+Profesional,1 a 3,Planilla de Excel,Nunca,10 a 20 %,Sí,Recordatorio manual por WhatsApp;Seña previa,Más de 5,Cuánto dinero pierdo,Los dos,3,4,Una seña para los turnos de primera hora ayudaría,Sí
+Profesional,1 a 3,No lo mide,Nunca,Menos de 10 %,No,Nada;Seña previa,Más de 5,Cuánto dinero pierdo,Computadora,2,3,Una seña para los turnos de primera hora ayudaría,No
+Profesional,11 a 30,No lo mide,Una vez por semana,Más de 30 %,Sí,Recordatorio manual por WhatsApp;Seña previa,Más de 5,Qué hacer para mejorar,Celular,2,5,Una seña para los turnos de primera hora ayudaría,No
+Profesional,4 a 10,Planilla de Excel,Una vez por semana,10 a 20 %,Sí,Recordatorio manual por WhatsApp;Seña previa,1 a 2,Rendimiento por profesional,Los dos,3,3,Quisiera ver mis números del mes sin pedírselos a nadie,Sí
