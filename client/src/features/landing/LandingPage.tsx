@@ -99,7 +99,7 @@ export default function LandingPage() {
           <p className="mt-2 text-caption text-content-subtle">
             Fuente:{' '}
             <a href="https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-content focus-visible:shadow-focus focus-visible:outline-none">
-              CAIS, 45 JAIIO (UBA)
+              CAIS 2016, 45 JAIIO (UBA)
             </a>
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">

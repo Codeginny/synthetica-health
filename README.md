@@ -2,13 +2,13 @@
 
 **Dashboard SaaS B2B de inteligencia operativa para clínicas** · React 18 · Next.js 14 (SSR, App Router) · TypeScript estricto · Tailwind CSS · SCSS · TanStack Query (React Query) · Zustand · GraphQL · APIs REST · Recharts · Jest · React Testing Library · Playwright · Storybook · Design System · Accesibilidad WCAG 2.1 AA · Node.js · Express · PostgreSQL (Supabase)
 
+### 👉 [Ver la demo online](https://client-five-weld-55.vercel.app) · usuario `demo@synthetica.health` / `demo1234`
+
 ![Dashboard en modo oscuro con anotaciones](docs/case/case-02-dashboard-oscuro.png)
 
 | Problema | Solución | Impacto objetivo |
 |---|---|---|
-| Entre el **15 y el 30%** de los turnos de consultorio quedan vacíos porque el paciente no va ni avisa ([CAIS, 45 JAIIO · UBA](https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf)), y cada hueco es facturación perdida | Dashboard en tiempo real, renderizado en servidor, con filtros avanzados, design system propio y asistente analítico en lenguaje natural | **−30%** tiempo administrativo · **+22%** recuperación de pacientes |
-
-### 👉 [Ver la demo online](https://client-five-weld-55.vercel.app) · usuario `demo@synthetica.health` / `demo1234`
+| Entre el **15 y el 30%** de los turnos de consultorio quedan vacíos porque el paciente no va ni avisa ([CAIS 2016, 45 JAIIO · UBA](https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf)), y cada hueco es facturación perdida | Dashboard en tiempo real, renderizado en servidor, con filtros avanzados, design system propio y asistente analítico en lenguaje natural | **−30%** tiempo administrativo · **+22%** recuperación de pacientes |
 
 ---
 

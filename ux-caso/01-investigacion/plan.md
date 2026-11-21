@@ -4,7 +4,7 @@
 Validar si el tablero responde a cómo **dirección, administración, recepción y profesionales** deciden sobre el ausentismo, y priorizar qué mejorar primero.
 
 ## Investigación secundaria (datos reales, con fuente)
-- En muchas instituciones argentinas, el ausentismo en consultorios externos está **entre el 15 y el 30 %** (CAIS, 45 JAIIO · UBA): https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf
+- En muchas instituciones argentinas, el ausentismo en consultorios externos está **entre el 15 y el 30 %** (CAIS 2016, 45 JAIIO · UBA): https://45jaiio.sadio.org.ar/sites/default/files/CAIS-19.pdf
 - Casos puntuales: 14 % en un centro médico de Santa Fe (minería de datos) y 11,35 % en teleconsultas pediátricas (Archivos Argentinos de Pediatría, 2026).
 - Los recordatorios (llamada, SMS, automáticos) bajan las faltas en promedio **un 34 %** respecto de la tasa inicial; los automáticos, un 29 %; las llamadas manuales, un 39 % (revisión sistemática): https://pmc.ncbi.nlm.nih.gov/articles/PMC3188816/
 - Revisión 2023 (BMC Health Services Research): los recordatorios son la intervención más estudiada y la de mejor evidencia: https://doaj.org/article/0e86b97ed0e7434c812b16724cc9d9ac
