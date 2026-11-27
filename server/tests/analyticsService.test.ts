@@ -1,11 +1,9 @@
-import { createRequire } from 'node:module';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-const require = createRequire(import.meta.url);
-const calls = [];
+const calls: { text: string; params?: unknown[] }[] = [];
 
 /** Respuestas falsas por consulta: se reconoce cada SELECT por su GROUP BY. */
-function fakeQuery(text, params) {
+function fakeQuery(text: string, params?: unknown[]) {
   calls.push({ text, params });
   if (text.includes('AS "facturacionPerdida"'))
     return { rows: [{ total: 10, pendientes: 1, confirmados: 2, completados: 4, cancelados: 3, ingresos: 240000, facturacionPerdida: 120000 }] };
@@ -15,12 +13,8 @@ function fakeQuery(text, params) {
   return { rows: [] };
 }
 
-let service;
-beforeAll(() => {
-  const dbPath = require.resolve('../config/db');
-  require.cache[dbPath] = { id: dbPath, filename: dbPath, loaded: true, exports: { query: fakeQuery } };
-  service = require('../services/analyticsService');
-});
+vi.mock('../config/db.ts', () => ({ query: fakeQuery }));
+const service = await import('../services/analyticsService.ts');
 
 describe('getDashboard', () => {
   it('calcula pérdida, tasa por hora y ocupación por franja con SQL parametrizado', async () => {

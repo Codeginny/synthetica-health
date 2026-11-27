@@ -1,7 +1,8 @@
-const Anthropic = require('@anthropic-ai/sdk');
-const { getDashboard } = require('./analyticsService');
-const { filtersSchema, STATUSES } = require('../validators/schemas');
-const { HttpError } = require('../middleware/errorHandler');
+import Anthropic from '@anthropic-ai/sdk';
+import type { BetaMessageParam, BetaTool, BetaToolResultBlockParam, BetaToolUseBlock } from '@anthropic-ai/sdk/resources/beta/messages';
+import { getDashboard } from './analyticsService.ts';
+import { filtersSchema, STATUSES, type AssistantQuery } from '../validators/schemas.ts';
+import { HttpError } from '../middleware/errorHandler.ts';
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-opus-5-5';
 const MAX_TOOL_ROUNDS = 4;
@@ -16,7 +17,7 @@ Interpretá rangos relativos ("semana pasada", "este mes") a partir de la fecha 
 Ausentismo = turnos cancelados / total del rango.
 Respondé en el formato JSON pedido: un resumen breve, de 2 a 4 highlights con valores ya formateados y, si aporta, una tabla.`;
 
-const TOOLS = [
+const TOOLS: BetaTool[] = [
   {
     name: 'get_dashboard_metrics',
     description:
@@ -68,7 +69,7 @@ const ANSWER_SCHEMA = {
   additionalProperties: false,
 };
 
-async function runTool(block) {
+async function runTool(block: BetaToolUseBlock): Promise<BetaToolResultBlockParam> {
   const parsed = filtersSchema.safeParse(block.input);
   if (!parsed.success) {
     return { type: 'tool_result', tool_use_id: block.id, is_error: true, content: parsed.error.message };
@@ -82,9 +83,9 @@ async function runTool(block) {
  * Contrato: POST /api/assistant/query { question, filters } → AssistantAnswer.
  * Loop manual de tool use; la respuesta final llega como JSON validado por structured outputs.
  */
-async function ask({ question, filters }) {
+export async function ask({ question, filters }: AssistantQuery) {
   const today = new Date().toISOString().slice(0, 10);
-  const messages = [
+  const messages: BetaMessageParam[] = [
     {
       role: 'user',
       content: `Hoy es ${today}. Filtros activos en el dashboard: ${JSON.stringify(filters)}.\n\nPregunta: ${question}`,
@@ -116,7 +117,7 @@ async function ask({ question, filters }) {
 
     if (response.stop_reason === 'tool_use') {
       messages.push({ role: 'assistant', content: response.content });
-      const toolUses = response.content.filter((b) => b.type === 'tool_use');
+      const toolUses = response.content.filter((b): b is BetaToolUseBlock => b.type === 'tool_use');
       messages.push({ role: 'user', content: await Promise.all(toolUses.map(runTool)) });
       continue;
     }
@@ -128,5 +129,3 @@ async function ask({ question, filters }) {
 
   throw new HttpError(504, 'El asistente excedió el máximo de consultas');
 }
-
-module.exports = { ask };

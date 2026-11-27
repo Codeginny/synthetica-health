@@ -1,14 +1,14 @@
-const { z } = require('zod');
+import { z } from 'zod';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato YYYY-MM-DD');
-const STATUSES = ['pendiente', 'confirmado', 'completado', 'cancelado'];
+export const STATUSES = ['pendiente', 'confirmado', 'completado', 'cancelado'] as const;
 
-const loginSchema = z.object({
+export const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1),
 });
 
-const filtersSchema = z
+export const filtersSchema = z
   .object({
     from: isoDate,
     to: isoDate,
@@ -17,9 +17,10 @@ const filtersSchema = z
   })
   .refine((f) => f.from <= f.to, { message: '"from" debe ser <= "to"', path: ['from'] });
 
-const assistantQuerySchema = z.object({
+export const assistantQuerySchema = z.object({
   question: z.string().trim().min(3).max(500),
   filters: filtersSchema,
 });
 
-module.exports = { STATUSES, loginSchema, filtersSchema, assistantQuerySchema };
+export type Filters = z.infer<typeof filtersSchema>;
+export type AssistantQuery = z.infer<typeof assistantQuerySchema>;
