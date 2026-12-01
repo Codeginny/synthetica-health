@@ -1,8 +1,9 @@
-const { query } = require('../config/db');
+import { query } from '../config/db.ts';
+import type { Filters } from '../validators/schemas.ts';
 
 /** WHERE parametrizado a partir de filtros ya validados por Zod. */
-function buildWhere({ from, to, doctor, status }) {
-  const params = [from, to];
+function buildWhere({ from, to, doctor, status }: Filters) {
+  const params: string[] = [from, to];
   const clauses = ['fecha BETWEEN $1 AND $2', "estado IN ('pendiente','confirmado','completado','cancelado')"];
   if (doctor) {
     params.push(doctor);
@@ -20,9 +21,9 @@ function buildWhere({ from, to, doctor, status }) {
  * Tasa de ausentismo = cancelados / total del rango. Facturación perdida = suma de `precio_consulta` de los cancelados.
  * Franja: mañana = antes de las 13 h; día ISO 1 = lunes (igual que `buildDashboard` del cliente).
  */
-const rate = (part, total) => (total ? Math.round((part / total) * 1000) / 10 : 0);
+const rate = (part: number, total: number) => (total ? Math.round((part / total) * 1000) / 10 : 0);
 
-async function getDashboard(filters) {
+export async function getDashboard(filters: Filters) {
   const { where, params } = buildWhere(filters);
 
   const [kpis, serie, especialidades, horas, franjas, turnos] = await Promise.all([
@@ -90,7 +91,7 @@ async function getDashboard(filters) {
        FROM turnos WHERE ${where} GROUP BY 1`,
     params,
   );
-  const dias = new Map(fechasPorDia.rows.map((r) => [r.dia, r.dias]));
+  const dias = new Map<number, number>(fechasPorDia.rows.map((r) => [r.dia, r.dias]));
   return {
     filters,
     kpis: { ...k, tasaAusentismo: rate(k.cancelados, k.total) },
@@ -106,9 +107,7 @@ async function getDashboard(filters) {
   };
 }
 
-async function getDoctors() {
-  const { rows } = await query('SELECT DISTINCT profesional FROM turnos ORDER BY profesional');
+export async function getDoctors() {
+  const { rows } = await query<{ profesional: string }>('SELECT DISTINCT profesional FROM turnos ORDER BY profesional');
   return rows.map((r) => r.profesional);
 }
-
-module.exports = { getDashboard, getDoctors };

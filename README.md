@@ -89,7 +89,7 @@ Los encabezados pueden ir con o sin acentos (`Médico` también vale como `profe
 | **TypeScript** | `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`; contratos compartidos con la API | `client/tsconfig.json`, `client/src/types/analytics.ts` |
 | **HTML5 / CSS3 / SCSS** | HTML semántico (`main`, `section`, `table` con `caption` y `scope`), variables CSS, SCSS Modules con mixins y `@use` | `client/src/index.css`, `client/src/styles/_mixins.scss`, `Skeleton.module.scss` |
 | **Tailwind CSS** | Design tokens propios (colores, tipografía, espaciado, radios, sombras) mapeados a Tailwind | `client/tailwind.config.js` |
-| **APIs REST** | API Express (auth, analytics, asistente) + BFF REST en Next | `server/routes`, `client/src/app/api/bff` |
+| **APIs REST** | API Express en TypeScript (auth, analytics, asistente) + BFF REST en Next | `server/routes`, `client/src/app/api/bff` |
 | **GraphQL** | Endpoint `/api/graphql` con schema tipado, enums, inputs y validación; el dashboard consulta por GraphQL | `client/src/server/graphql`, `client/src/features/dashboard/api.ts` |
 | **React Query (TanStack Query)** | Caché, `keepPreviousData`, skeletons, reintentos selectivos, hidratación SSR | `client/src/features/dashboard/queries.ts` |
 | **Zustand** | Estado de UI del asistente con persistencia en `sessionStorage` | `client/src/stores/assistantStore.ts` |
@@ -208,7 +208,7 @@ client/src
 ├─ mocks/                Dataset determinista (modo demo, Storybook, tests)
 └─ types/                Contratos compartidos con la API
 client/e2e/              Playwright
-server/                  API Express: routes · services · validators (Zod)
+server/                  API Express en TypeScript strict: routes · services · validators (Zod)
 ```
 
 </details>
@@ -259,8 +259,9 @@ npm run test:e2e       # Playwright (levanta Next en modo demo)
 npm run storybook
 npm run build && npm start
 
-# server
+# server (TypeScript: Node 22.18+ lo corre sin compilar)
 npm run dev
+npm run typecheck
 npm test               # Vitest: agregaciones SQL parametrizadas
 ```
 
